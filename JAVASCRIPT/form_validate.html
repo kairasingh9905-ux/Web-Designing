@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="return validate()">
+        Name:<input type="text" id="name" placeholder="enter the name">
+        <br>
+        <br>
+        Phone: <input type="tel" id="phone">
+        <br>
+        <br>
+        Email:<input type="email" id="email" >
+        <br>
+        <br>
+        Password:<input type="password" id="pass">
+        <br>
+        <br>
+        DOB:<input type="date" id="dob">
+        <br>
+        <br>
+        Branch:<select id="branch">
+            <option>CSE</option>
+            <option>IOT</option>
+            <option>ECE</option>
+            <option>EE</option>
+            <option>ME</option>
+            <option>CE</option>
+        </select>
+        <br>
+        <br>
+        Gender:<input type="radio" id="gender" value="female">female
+        <input type="radio" id="gender" value="male">male
+        <input type="radio" id="gender" value="other">other
+        <br>
+        <br>
+        Interest:<input type="checkbox" id="interest" value="ai" >AI
+        <input type="checkbox" id="interest" value="cyber">Cybersecurity
+        <input type="checkbox" id="interest" value="datasci">Data Science
+        <input type="checkbox" id="interest" value="llm">llm
+        <br>
+        <br>
+        Address: <textarea rows="2" cols="10" id="address"></textarea>
+        <br>
+        <br>
+        <input type="checkbox" value="mandatory" name="mandatory" id="mandatory">Terms and Conditions
+        <br>
+        <br>
+        File:<input type="file" id="file">
+        <br>
+        <br>
+        Link:<input type="url" id="link">
+        <br>
+        <br>
+        <pre>
+            <input type="reset">.              <input type="submit">             
+        </pre>
+        <script>
+        function validate(){
+            let name=document.getElementById("name").value;
+            let phone=document.getElementById("phone").value;
+            let email=document.getElementById("email").value;
+            let pass=document.getElementById("pass").value;
+            let dob=document.getElementById("dob").value;
+            let branch=document.getElementById("branch").value;
+            let address=document.getElementById("address").value;
+            let phoneRe=/^[6-9][0-9]{9}$/;
+            let emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let passRe=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$/;
+            if (!phoneRe.test(phone)){
+                alert("phone:10 numbers, startwith [6-9]");
+                return false;
+            }
+            if (!emailRe.test(email)){
+                alert("Email: Invalid email!");
+                return false;
+            }
+            if (!passRe.test(pass)){
+                alert("Password: min 8 characters. must contain uppercase, lowercase");
+                return false;
+            }
+            if (dob==""){
+                alert("enter DOB!");
+                return false;
+            }
+            if (branch==""){
+                alert("select branch!");
+                return false;
+            }
+            if (address.length<10){
+                alert("address too short min 10 character needed");
+                return false;
+            }
+            if(!document.getElementbyId(mandatory).cheked){
+                alert("accept terms and conditions!");
+
+            }
+            alert("Form submitted succecfullt!");
+            return true;
+
+
+
+        }
+        </script>
+
+
+
+
+
+    </form>
+    
+</body>
+</html>
