@@ -70,6 +70,7 @@
             let phoneRe=/^[6-9][0-9]{9}$/;
             let emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             let passRe=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$/;
+
             if (!phoneRe.test(phone)){
                 alert("phone:10 numbers, startwith [6-9]");
                 return false;
@@ -81,6 +82,11 @@
             if (!passRe.test(pass)){
                 alert("Password: min 8 characters. must contain uppercase, lowercase");
                 return false;
+            }
+            if (name==""){
+                alert("name cannot be empty");
+                return false;
+            
             }
             if (dob==""){
                 alert("enter DOB!");
